@@ -19,12 +19,11 @@ You can now explore it [here](https://joan-os.vercel.app/).
 
 ## Setup
 
-Download [Node.js](https://nodejs.org/en/download/).
-Run this followed commands:
+Use [Node.js](https://nodejs.org/en/download/) 22.15 or newer.
 
 ``` bash
-# Install dependencies (only the first time)
-npm install
+# Install the versions from package-lock.json
+npm ci
 
 # Run the local server at localhost:8080
 npm run dev
@@ -33,5 +32,7 @@ npm run dev
 npm run build
 ```
 
+For a manual deployment with `npm run deploy`, install and authenticate the Vercel CLI separately.\
+\
 ## License
 This project is licensed under the [MIT License](LICENSE).

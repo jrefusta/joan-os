@@ -1,3 +1,4 @@
+import { postToPortfolio } from "./portfolio-messages.js";
 import DragSelect from "dragselect";
 import Resume from "../static/resume/Joan_Ramos_Refusta_CV_2024.pdf";
 import Experience from "./experience";
@@ -68,13 +69,13 @@ class Desktop {
   }
   activateMouseUpEvent = () => {
     document.addEventListener("mouseup", () => {
-      window.parent.postMessage("mouseup", "*");
+      postToPortfolio("mouseup");
       if (this.ds.stopped) {
         this.ds.start();
       }
     });
     document.addEventListener("mousedown", () => {
-      window.parent.postMessage("mousedown", "*");
+      postToPortfolio("mousedown");
     });
   };
 
@@ -211,9 +212,9 @@ class Desktop {
   openApp = (app) => {
     const appName = app.id.replace("_app", "");
     if (appName == "resume") {
-      window.open(Resume);
+      window.open(Resume, "_blank", "noopener");
     } else if (appName == "project") {
-      window.parent.postMessage("Projects", "*");
+      postToPortfolio("Projects");
     } else {
       this.openWindow(appName);
     }
